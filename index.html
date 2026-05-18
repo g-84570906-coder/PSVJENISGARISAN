@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kembara Dunia Garisan - Pendidikan Seni Visual Tahun 3</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Kids-friendly UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #eef2f7 0%, #dbeafe 100%);
+        }
+        h1, h2, h3, .kids-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        .btn-bounce:hover {
+            transform: scale(1.08);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-pulse:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 overflow-x-hidden">
+
+    <!-- Sound Effects Toggle & Header -->
+    <header class="w-full max-w-5xl mx-auto px-4 py-4 flex justify-between items-center z-10">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center shadow-md border-4 border-white">
+                <i class="fa-solid fa-palette text-white text-xl"></i>
+            </div>
+            <div>
+                <span class="text-xs font-bold text-blue-600 tracking-wider block">PSV TAHUN 3</span>
+                <span class="text-lg font-bold text-slate-700 kids-font">UNIT 1: GARISAN</span>
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="toggleSound()" id="soundBtn" class="bg-white p-3 rounded-full shadow-md text-blue-500 hover:text-blue-700 hover:bg-blue-50 transition duration-150">
+                <i class="fa-solid fa-volume-high text-xl" id="soundIcon"></i>
+            </button>
+            <button onclick="resetApp()" class="bg-white p-3 rounded-full shadow-md text-red-500 hover:text-red-700 hover:bg-red-50 transition duration-150" title="Mula Semula">
+                <i class="fa-solid fa-rotate-left text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        
+        <!-- ================= MAIN MENU ================= -->
+        <div id="screenMenu" class="w-full max-w-3xl bg-white rounded-3xl p-6 md:p-10 shadow-2xl border-4 border-blue-200 text-center relative overflow-hidden transition-all duration-300">
+            <!-- Background Decorations -->
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            
+            <span class="inline-block bg-yellow-100 text-yellow-800 px-4 py-1.5 rounded-full text-sm font-bold mb-4 border border-yellow-200 shadow-sm">🎨 Permainan Seni Visual Teramat Seronok!</span>
+            <h1 class="text-4xl md:text-5xl text-blue-600 mb-2 drop-shadow-sm tracking-wide kids-font">Kembara Dunia Garisan 🎨</h1>
+            <p class="text-slate-600 mb-8 max-w-md mx-auto font-medium text-sm md:text-base">Mari bersama <span class="text-pink-500 font-bold">Ciko si Burung Lukis</span> meneroka keajaiban seni garisan yang hebat di sekeliling kita!</p>
+            
+            <!-- Character Avatar -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative">
+                    <div class="w-32 h-32 bg-blue-100 rounded-full flex items-center justify-center text-6xl shadow-inner border-4 border-dashed border-blue-400 animate-bounce">
+                        🦜
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white text-xs px-3 py-1 rounded-full font-bold shadow-md">Hi, Kawan!</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                <button onclick="showScreen('screenBelajar')" class="btn-bounce bg-blue-500 hover:bg-blue-600 text-white font-bold p-5 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-left border-b-4 border-blue-700">
+                    <div>
+                        <div class="text-lg kids-font">1. Meneroka Garisan</div>
+                        <div class="text-xs font-medium opacity-90">Kenali 8 jenis garisan menarik!</div>
+                    </div>
+                    <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                </button>
+                <button onclick="startMission()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-5 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-left border-b-4 border-emerald-700">
+                    <div>
+                        <div class="text-lg kids-font">2. Misi Kembara</div>
+                        <div class="text-xs font-medium opacity-90">Main cabaran & dapat sijil!</div>
+                    </div>
+                    <i class="fa-solid fa-gamepad text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 1: BELAJAR (GALLERY OF LINES) ================= -->
+        <div id="screenBelajar" class="hidden w-full max-w-5xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-blue-200 transition-all duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="showScreen('screenMenu')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                </button>
+                <h2 class="text-2xl md:text-3xl text-blue-600 kids-font">Galeri Garisan Hebat!</h2>
+                <div class="w-24"></div> <!-- Spacer for symmetry -->
+            </div>
+            
+            <p class="text-slate-600 text-center mb-6 text-sm md:text-base">Sila klik pada setiap kad garisan di bawah untuk melihat rupa bentuk dan mendengar bunyinya!</p>
+            
+            <!-- Lines Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8" id="learningGrid">
+                <!-- Dynamically generated learning cards will be inserted here -->
+            </div>
+
+            <!-- Fun Sandbox Canvas inside Learn Mode -->
+            <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-100">
+                <h3 class="font-bold text-indigo-800 text-sm md:text-base mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-pencil"></i> Cuba lakar garisan kegemaran anda secara santai di sini:
+                </h3>
+                <div class="relative w-full h-40 bg-white rounded-xl border-2 border-dashed border-indigo-300 overflow-hidden">
+                    <canvas id="sandboxCanvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                    <button onclick="clearSandbox()" class="absolute bottom-2 right-2 bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-trash-can"></i> Bersihkan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 2: GAME 1 (MATCHING) ================= -->
+        <div id="screenMatch" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-blue-200 transition-all duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">Misi 1 daripada 3</span>
+                <h2 class="text-2xl md:text-3xl text-blue-600 kids-font">Padankan Garisan! 🧩</h2>
+                <div class="w-16"></div>
+            </div>
+
+            <p class="text-slate-600 mb-6 text-center text-sm md:text-base">Langkah: Klik satu <strong class="text-pink-500">BENTUK GARISAN</strong> di kiri, kemudian klik <strong class="text-blue-500">NAMA GARISAN</strong> yang betul di kanan!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 max-w-3xl mx-auto">
+                <!-- Visual Cards (Left) -->
+                <div class="flex flex-col gap-3" id="matchVisuals">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center">Bentuk Garisan</p>
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- Name Cards (Right) -->
+                <div class="flex flex-col gap-3" id="matchNames">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center">Nama Garisan</p>
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button id="nextBtnMatch" disabled onclick="goToMission2()" class="bg-gray-400 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200">
+                    Seterusnya: Melakar! <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 3: GAME 2 (TRACING & DRAWING CHALLENGE) ================= -->
+        <div id="screenDraw" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-blue-200 transition-all duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">Misi 2 daripada 3</span>
+                <h2 class="text-2xl md:text-3xl text-blue-600 kids-font">Cabaran Melakar Kreatif ✏️</h2>
+                <div class="w-16"></div>
+            </div>
+
+            <!-- Current Challenge Info Box -->
+            <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl p-4 mb-4 flex items-center gap-4">
+                <div class="text-4xl" id="challengerEmoji">🐇</div>
+                <div>
+                    <h3 class="font-bold text-yellow-800 text-base" id="challengeTitle">Bantu Sang Arnab!</h3>
+                    <p class="text-slate-600 text-sm" id="challengeDesc">Lukiskan <span class="font-bold text-pink-600 text-md">Garisan Zigzag</span> secara melintang dari kiri ke kanan untuk membantunya melompat melintasi semak duri.</p>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full h-80 bg-white rounded-2xl border-4 border-slate-200 shadow-inner overflow-hidden mb-4">
+                <!-- Background helper reference for tracing -->
+                <canvas id="guideCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-20"></canvas>
+                <!-- Interactive Drawing Canvas -->
+                <canvas id="activeDrawCanvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                
+                <!-- Start & End Markers -->
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 bg-green-500 text-white font-bold text-xs px-2.5 py-1 rounded-full shadow pointer-events-none z-10">MULA</div>
+                <div class="absolute right-2 top-1/2 -translate-y-1/2 bg-red-500 text-white font-bold text-xs px-2.5 py-1 rounded-full shadow pointer-events-none z-10">TAMAT</div>
+            </div>
+
+            <!-- Canvas Controls -->
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                <div class="flex gap-2">
+                    <button onclick="clearActiveCanvas()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                        <i class="fa-solid fa-eraser"></i> Bersihkan Kanvas
+                    </button>
+                    <button onclick="revealGuideLine()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                        <i class="fa-solid fa-eye"></i> Tunjuk Contoh
+                    </button>
+                </div>
+                <button onclick="checkTracingPerformance()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2 shadow-md transition transform hover:scale-105 active:scale-95">
+                    🚀 Hantar Lukisan Saya!
+                </button>
+            </div>
+
+            <!-- Progress & Flow Controls -->
+            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                <div class="text-sm font-semibold text-slate-500" id="drawProgressText">Cabaran 1 daripada 3</div>
+                <button id="nextBtnDraw" disabled onclick="goToMission3()" class="bg-gray-400 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200">
+                    Seterusnya: Kuiz Juara! <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 4: GAME 3 (QUIZ) ================= -->
+        <div id="screenQuiz" class="hidden w-full max-w-3xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-blue-200 transition-all duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">Misi 3 daripada 3</span>
+                <h2 class="text-2xl md:text-3xl text-blue-600 kids-font">Kuiz Juara Garisan! 🏆</h2>
+                <div class="w-16"></div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 h-4 rounded-full mb-6 overflow-hidden">
+                <div id="quizProgressBar" class="bg-blue-500 h-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-6 text-center">
+                <span class="text-slate-400 text-xs font-bold uppercase tracking-wider block mb-2" id="quizNumberText">SOALAN 1</span>
+                <p class="text-slate-800 text-lg md:text-xl font-bold kids-font" id="quizQuestion">Apakah nama garisan yang dihasilkan oleh ubat nyamuk lingkaran?</p>
+            </div>
+
+            <!-- Image/Visual for Question (If Any) -->
+            <div id="quizVisual" class="flex justify-center mb-6">
+                <!-- SVG dynamically rendered -->
+            </div>
+
+            <!-- Option Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6" id="quizOptions">
+                <!-- Buttons dynamically loaded -->
+            </div>
+
+            <!-- Quick Quiz Feedback Overlay -->
+            <div id="quizFeedbackBox" class="hidden rounded-xl p-4 text-center font-bold text-base transition-all duration-300 mb-6"></div>
+
+            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                <div class="text-sm font-semibold text-slate-500">Kumpul: <span id="quizScoreText" class="text-blue-600 font-bold text-lg">0</span> Markah</div>
+                <button id="nextBtnQuiz" disabled onclick="handleQuizNext()" class="bg-gray-400 text-white px-8 py-3 rounded-xl font-bold text-base flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200">
+                    Soalan Seterusnya <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 5: FINAL SCORE & CERTIFICATE ================= -->
+        <div id="screenCert" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-blue-200 transition-all duration-300">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl md:text-4xl text-emerald-600 kids-font">Tahniah, Kawan Hebat! 🎉</h2>
+                <p class="text-slate-600 mt-2">Anda telah berjaya menamatkan seluruh Kembara Dunia Garisan!</p>
+            </div>
+
+            <!-- Sijil Box (Aesthetically Beautiful Printable/Screenshot-able Frame) -->
+            <div class="bg-yellow-50 border-8 border-yellow-400 rounded-3xl p-6 md:p-10 text-center shadow-lg max-w-2xl mx-auto relative overflow-hidden" id="certificateFrame">
+                <!-- Elegant watermark line drawings in corners -->
+                <div class="absolute top-0 left-0 text-yellow-200 text-8xl opacity-30 select-none">✏️</div>
+                <div class="absolute bottom-0 right-0 text-yellow-200 text-8xl opacity-30 select-none">🎨</div>
+
+                <p class="text-yellow-600 font-bold tracking-widest uppercase text-sm mb-4">SIJIL PENGHARGAAN DIGITAL</p>
+                <p class="text-slate-500 font-medium text-xs md:text-sm">Dengan bangganya dianugerahkan kepada:</p>
+                
+                <!-- Student Name Input / Render -->
+                <div class="my-6">
+                    <input type="text" id="studentNameInput" oninput="updateCertName()" placeholder="Masukkan Nama Anda Di Sini" class="w-full max-w-md mx-auto bg-transparent border-b-4 border-dashed border-yellow-400 text-center text-2xl md:text-3xl font-extrabold text-blue-700 placeholder-blue-300 focus:outline-none focus:border-blue-500 px-4 py-2 kids-font transition duration-150">
+                    <p id="studentNameDisplay" class="hidden text-2xl md:text-3xl font-extrabold text-blue-700 border-b-4 border-yellow-400 max-w-md mx-auto pb-2 kids-font"></p>
+                </div>
+
+                <p class="text-slate-700 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
+                    Kerana menunjukkan prestasi cemerlang, usaha gigih, serta kreativiti seni yang luar biasa dalam memahami serta melakar pelbagai jenis garisan bagi 
+                    <span class="font-bold text-pink-600">Pendidikan Seni Visual Tahun 3 (Unit 1: Garisan)</span>.
+                </p>
+
+                <!-- Certificate Metadata -->
+                <div class="mt-8 pt-6 border-t border-yellow-200 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-4">
+                    <div>
+                        <span class="block font-bold text-slate-600">PENGANUGERAH</span>
+                        <span class="italic">Ciko si Burung Lukis</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-yellow-400 text-white flex items-center justify-center rounded-full shadow-md font-bold text-xl border-4 border-white kids-font">
+                            100%
+                        </div>
+                        <span class="text-xxs uppercase tracking-wider font-bold text-yellow-600 mt-1">Seni Kreatif</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-slate-600">TARIKH</span>
+                        <span id="certDate">18 Mei 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
+                <button onclick="lockAndPrint()" id="lockBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition transform hover:scale-105">
+                    <i class="fa-solid fa-check-double"></i> Sahkan Sijil Saya
+                </button>
+                <button onclick="resetApp()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-8 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition">
+                    <i class="fa-solid fa-house-chimney"></i> Main Semula
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Notification/Dialog Modal (Anti-alert fallback) -->
+    <div id="customDialog" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full text-center shadow-2xl border-4 border-indigo-400 transform scale-95 transition-all duration-300" id="dialogContent">
+            <div class="text-5xl mb-4" id="dialogIcon">🌟</div>
+            <h3 class="text-2xl font-bold text-indigo-800 mb-2 kids-font" id="dialogTitle">Tajuk Dialog</h3>
+            <p class="text-slate-600 text-sm md:text-base mb-6" id="dialogMessage">Kandungan mesej berada di sini secara komprehensif.</p>
+            <button onclick="closeCustomDialog()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-8 py-3 rounded-2xl w-full shadow-lg transition transform hover:scale-105">
+                Okey!
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-4 py-4 text-center text-xs text-slate-500 border-t border-slate-200 mt-4">
+        &copy; 2026 Kembara Dunia Garisan. Berdasarkan Dokumen Standard Kurikulum dan Pentaksiran (DSKP) KSSR Semakan Pendidikan Seni Visual.
+    </footer>
+
+    <!-- JavaScript Game Logic -->
+    <script>
+        // Web Audio API Synth logic for sound effects without external file dependencies
+        let audioCtx = null;
+        let isSoundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!isSoundEnabled) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'pop') {
+                // Short bubbly pop sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            } else if (type === 'correct') {
+                // Pleasant musical interval (perfect fifth)
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.12); // G5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                // Short buzz sound
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else if (type === 'victory') {
+                // Fast ascending arpeggio
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C major triad
+                notes.forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(freq, audioCtx.currentTime + (idx * 0.1));
+                    g.gain.setValueAtTime(0.15, audioCtx.currentTime + (idx * 0.1));
+                    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + (idx * 0.1) + 0.3);
+                    o.start(audioCtx.currentTime + (idx * 0.1));
+                    o.stop(audioCtx.currentTime + (idx * 0.1) + 0.3);
+                });
+            }
+        }
+
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const soundIcon = document.getElementById('soundIcon');
+            const soundBtn = document.getElementById('soundBtn');
+            if (isSoundEnabled) {
+                soundIcon.className = "fa-solid fa-volume-high text-xl";
+                soundBtn.classList.remove('text-red-500');
+                soundBtn.classList.add('text-blue-500');
+                playSound('pop');
+            } else {
+                soundIcon.className = "fa-solid fa-volume-xmark text-xl";
+                soundBtn.classList.remove('text-blue-500');
+                soundBtn.classList.add('text-red-500');
+            }
+        }
+
+        // Custom Safe Modals
+        function openCustomDialog(title, message, icon = '⭐') {
+            document.getElementById('dialogTitle').innerText = title;
+            document.getElementById('dialogMessage').innerText = message;
+            document.getElementById('dialogIcon').innerText = icon;
+            document.getElementById('customDialog').classList.remove('hidden');
+        }
+
+        function closeCustomDialog() {
+            document.getElementById('customDialog').classList.add('hidden');
+            playSound('pop');
+        }
+
+        // ================= DATABASE / DEFINITION OF LINES =================
+        const lineTypes = [
+            { id: 'halus', name: 'Garisan Halus', icon: '✏️', color: 'bg-red-50 hover:bg-red-100 border-red-300 text-red-700', description: 'Nipis dan halus, seperti lilitan urat benang atau lakaran pensel tajam.', drawType: 'thin' },
+            { id: 'tebal', name: 'Garisan Tebal', icon: '🖊️', color: 'bg-orange-50 hover:bg-orange-100 border-orange-300 text-orange-700', description: 'Lebih lebar dan jelas, seperti garisan marker pen atau batang kayu.', drawType: 'thick' },
+            { id: 'putus', name: 'Garisan Putus-putus', icon: '✂️', color: 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-700', description: 'Garisan yang terputus sekejap-sekejap, seperti petunjuk jalan raya.', drawType: 'dashed' },
+            { id: 'beralun', name: 'Garisan Beralun', icon: '🌊', color: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-700', description: 'Meliuk-liuk lembut seperti ombak di laut biru yang tenang.', drawType: 'wavy' },
+            { id: 'zigzag', name: 'Garisan Zigzag', icon: '⚡', color: 'bg-blue-50 hover:bg-blue-100 border-blue-300 text-blue-700', description: 'Tajam-tajam ke atas dan ke bawah, seperti kilat atau bucu bukit.', drawType: 'zigzag' },
+            { id: 'melingkar', name: 'Garisan Melingkar', icon: '🌀', color: 'bg-indigo-50 hover:bg-indigo-100 border-indigo-300 text-indigo-700', description: 'Berputar dari pusat ke luar, mirip lingkaran ubat nyamuk atau siput.', drawType: 'spiral' },
+            { id: 'menyilang', name: 'Garisan Menyilang', icon: '🕸️', color: 'bg-violet-50 hover:bg-violet-100 border-violet-300 text-violet-700', description: 'Garisan bertindih-tindih bersilang, menghasilkan rupa bayang yang tebal.', drawType: 'crosshatch' },
+            { id: 'pancaran', name: 'Garisan Pancaran', icon: '☀️', color: 'bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-700', description: 'Memancar dari satu titik tengah ke pelbagai arah luar, seperti cahaya mentari.', drawType: 'radiating' }
+        ];
+
+        // Screen Routing
+        function showScreen(screenId) {
+            playSound('pop');
+            // Hide all screens
+            const screens = ['screenMenu', 'screenBelajar', 'screenMatch', 'screenDraw', 'screenQuiz', 'screenCert'];
+            screens.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            // Show requested screen
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Hook canvas sizes on rendering
+            if (screenId === 'screenBelajar') {
+                initSandbox();
+            } else if (screenId === 'screenDraw') {
+                initDrawingChallenge();
+            }
+        }
+
+        // ================= SCREEN 1: BELAJAR (GALLERY & SANDBOX) =================
+        function generateLearningCards() {
+            const grid = document.getElementById('learningGrid');
+            grid.innerHTML = '';
+            lineTypes.forEach((line) => {
+                const card = document.createElement('div');
+                card.className = `cursor-pointer p-4 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition-all card-pulse ${line.color}`;
+                card.onclick = () => showLineExplanation(line);
+                card.innerHTML = `
+                    <div class="text-3xl mb-2">${line.icon}</div>
+                    <div class="font-bold text-sm md:text-base kids-font leading-tight">${line.name}</div>
+                    <canvas id="thumb-${line.id}" class="w-full h-12 mt-2 bg-white rounded-lg border border-slate-200 pointer-events-none"></canvas>
+                `;
+                grid.appendChild(card);
+                drawThumbnail(line);
+            });
+        }
+
+        // Helper to draw pre-visualizations in thumbnails
+        function drawThumbnail(line) {
+            setTimeout(() => {
+                const canvas = document.getElementById(`thumb-${line.id}`);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.beginPath();
+                if (line.drawType === 'thin') {
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(10, h/2); ctx.lineTo(w - 10, h/2);
+                } else if (line.drawType === 'thick') {
+                    ctx.lineWidth = 5;
+                    ctx.moveTo(10, h/2); ctx.lineTo(w - 10, h/2);
+                } else if (line.drawType === 'dashed') {
+                    ctx.setLineDash([5, 5]);
+                    ctx.moveTo(10, h/2); ctx.lineTo(w - 10, h/2);
+                } else if (line.drawType === 'wavy') {
+                    ctx.moveTo(10, h/2);
+                    for (let x = 10; x < w - 10; x++) {
+                        ctx.lineTo(x, h/2 + Math.sin(x * 0.1) * 6);
+                    }
+                } else if (line.drawType === 'zigzag') {
+                    ctx.moveTo(10, h/2 + 5);
+                    let phase = true;
+                    for (let x = 15; x < w - 10; x += 15) {
+                        ctx.lineTo(x, phase ? h/2 - 7 : h/2 + 7);
+                        phase = !phase;
+                    }
+                } else if (line.drawType === 'spiral') {
+                    const cx = w / 2, cy = h / 2;
+                    let r = 1;
+                    ctx.moveTo(cx, cy);
+                    for (let theta = 0; theta < 18; theta += 0.2) {
+                        const x = cx + r * Math.cos(theta);
+                        const y = cy + r * Math.sin(theta);
+                        ctx.lineTo(x, y);
+                        r += 0.8;
+                    }
+                } else if (line.drawType === 'crosshatch') {
+                    for (let x = 10; x < w - 10; x += 8) {
+                        ctx.moveTo(x, 5); ctx.lineTo(x + 10, h - 5);
+                    }
+                    for (let x = 10; x < w - 10; x += 8) {
+                        ctx.moveTo(x + 10, 5); ctx.lineTo(x, h - 5);
+                    }
+                } else if (line.drawType === 'radiating') {
+                    const cx = w / 2, cy = h / 2;
+                    for (let i = 0; i < 12; i++) {
+                        const angle = (i * Math.PI) / 6;
+                        ctx.moveTo(cx, cy);
+                        ctx.lineTo(cx + Math.cos(angle) * 15, cy + Math.sin(angle) * 15);
+                    }
+                }
+                ctx.stroke();
+                ctx.setLineDash([]); // Reset
+            }, 100);
+        }
+
+        function showLineExplanation(line) {
+            playSound('correct');
+            openCustomDialog(line.name, line.description, line.icon);
+        }
+
+        // Sandbox Canvas Logic
+        let sandboxCanvas, sandboxCtx, isDrawingSandbox = false;
+
+        function initSandbox() {
+            sandboxCanvas = document.getElementById('sandboxCanvas');
+            sandboxCtx = sandboxCanvas.getContext('2d');
+            resizeCanvasToParent(sandboxCanvas);
+            
+            // Set styles
+            sandboxCtx.strokeStyle = '#4f46e5';
+            sandboxCtx.lineWidth = 3;
+            sandboxCtx.lineCap = 'round';
+            sandboxCtx.lineJoin = 'round';
+
+            // Mouse Events
+            sandboxCanvas.addEventListener('mousedown', startDrawingSandbox);
+            sandboxCanvas.addEventListener('mousemove', drawSandbox);
+            sandboxCanvas.addEventListener('mouseup', stopDrawingSandbox);
+            sandboxCanvas.addEventListener('mouseout', stopDrawingSandbox);
+
+            // Touch Events
+            sandboxCanvas.addEventListener('touchstart', startDrawingSandbox);
+            sandboxCanvas.addEventListener('touchmove', drawSandbox);
+            sandboxCanvas.addEventListener('touchend', stopDrawingSandbox);
+        }
+
+        function resizeCanvasToParent(canvas) {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        function clearSandbox() {
+            if (sandboxCtx) {
+                sandboxCtx.clearRect(0, 0, sandboxCanvas.width, sandboxCanvas.height);
+                playSound('pop');
+            }
+        }
+
+        function startDrawingSandbox(e) {
+            isDrawingSandbox = true;
+            sandboxCtx.beginPath();
+            const pos = getPos(sandboxCanvas, e);
+            sandboxCtx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+
+        function drawSandbox(e) {
+            if (!isDrawingSandbox) return;
+            const pos = getPos(sandboxCanvas, e);
+            sandboxCtx.lineTo(pos.x, pos.y);
+            sandboxCtx.stroke();
+            e.preventDefault();
+        }
+
+        function stopDrawingSandbox() {
+            isDrawingSandbox = false;
+        }
+
+        function getPos(canvas, e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX, clientY;
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+
+        // ================= MISSION 1: MATCHING GAME =================
+        let selectedVisual = null;
+        let selectedName = null;
+        let matchesFound = 0;
+        let totalMatchesNeeded = 4; // Use 4 pairs for a lightweight Year 3 experience
+
+        function startMission() {
+            playSound('pop');
+            setupMatchingGame();
+            showScreen('screenMatch');
+        }
+
+        function setupMatchingGame() {
+            selectedVisual = null;
+            selectedName = null;
+            matchesFound = 0;
+            document.getElementById('nextBtnMatch').disabled = true;
+            document.getElementById('nextBtnMatch').className = "bg-gray-400 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200";
+
+            // Pick 4 random line types
+            const shuffledLines = [...lineTypes].sort(() => 0.5 - Math.random());
+            const activeMatchLines = shuffledLines.slice(0, 4);
+
+            // Visuals lists (will contain custom SVGs illustrating the line styles)
+            const visualsList = document.getElementById('matchVisuals');
+            visualsList.innerHTML = `<p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-1">Bentuk Garisan</p>`;
+
+            // Create Visual elements
+            activeMatchLines.forEach((line) => {
+                const item = document.createElement('div');
+                item.className = "visual-card cursor-pointer p-3 bg-white border-2 border-slate-200 rounded-xl hover:border-blue-400 transition-all flex items-center justify-center h-20 shadow-sm relative overflow-hidden";
+                item.dataset.lineId = line.id;
+                item.onclick = () => selectVisualCard(item);
+
+                // Inline SVG preview
+                let svgContent = `<svg class="w-full h-12" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round">`;
+                if (line.drawType === 'thin') {
+                    svgContent += `<line x1="20" y1="24" x2="280" y2="24" stroke-width="1.5" />`;
+                } else if (line.drawType === 'thick') {
+                    svgContent += `<line x1="20" y1="24" x2="280" y2="24" stroke-width="8" />`;
+                } else if (line.drawType === 'dashed') {
+                    svgContent += `<line x1="20" y1="24" x2="280" y2="24" stroke-dasharray="10, 10" />`;
+                } else if (line.drawType === 'wavy') {
+                    svgContent += `<path d="M 20 24 Q 40 10, 60 24 T 100 24 T 140 24 T 180 24 T 220 24 T 260 24 T 300 24" />`;
+                } else if (line.drawType === 'zigzag') {
+                    svgContent += `<path d="M 20 34 L 50 14 L 80 34 L 110 14 L 140 34 L 170 14 L 200 34 L 230 14 L 260 34" />`;
+                } else if (line.drawType === 'spiral') {
+                    svgContent += `<path d="M 150 24 A 5 5 0 0 0 140 24 A 10 10 0 0 0 160 24 A 15 15 0 0 0 125 24 A 20 20 0 0 0 170 24" />`;
+                } else if (line.drawType === 'crosshatch') {
+                    svgContent += `
+                        <line x1="20" y1="40" x2="80" y2="10" /> <line x1="40" y1="40" x2="100" y2="10" /> <line x1="60" y1="40" x2="120" y2="10" /> <line x1="80" y1="40" x2="140" y2="10" /> <line x1="100" y1="40" x2="160" y2="10" />
+                        <line x1="80" y1="40" x2="20" y2="10" /> <line x1="100" y1="40" x2="40" y2="10" /> <line x1="120" y1="40" x2="60" y2="10" /> <line x1="140" y1="40" x2="80" y2="10" /> <line x1="160" y1="40" x2="100" y2="10" />
+                    `;
+                } else if (line.drawType === 'radiating') {
+                    svgContent += `
+                        <line x1="150" y1="24" x2="120" y2="10" /> <line x1="150" y1="24" x2="180" y2="10" /> <line x1="150" y1="24" x2="120" y2="38" /> <line x1="150" y1="24" x2="180" y2="38" />
+                        <line x1="150" y1="24" x2="150" y2="5" /> <line x1="150" y1="24" x2="150" y2="43" /> <line x1="150" y1="24" x2="110" y2="24" /> <line x1="150" y1="24" x2="190" y2="24" />
+                    `;
+                }
+                svgContent += `</svg>`;
+                item.innerHTML = svgContent;
+                visualsList.appendChild(item);
+            });
+
+            // Name cards (Right side, shuffled differently)
+            const namesList = document.getElementById('matchNames');
+            namesList.innerHTML = `<p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-1">Nama Garisan</p>`;
+
+            const shuffledNamesList = [...activeMatchLines].sort(() => 0.5 - Math.random());
+            shuffledNamesList.forEach((line) => {
+                const item = document.createElement('button');
+                item.className = "name-card cursor-pointer p-4 bg-white border-2 border-slate-200 rounded-xl hover:border-blue-400 transition-all font-bold text-center h-20 shadow-sm text-md flex items-center justify-center w-full hover:bg-slate-50 kids-font";
+                item.dataset.lineId = line.id;
+                item.onclick = () => selectNameCard(item);
+                item.innerText = `${line.icon} ${line.name}`;
+                namesList.appendChild(item);
+            });
+        }
+
+        function selectVisualCard(element) {
+            playSound('pop');
+            if (element.classList.contains('bg-green-100')) return; // Already solved
+
+            // Unhighlight other visuals
+            document.querySelectorAll('.visual-card').forEach(el => {
+                if (!el.classList.contains('bg-green-100')) {
+                    el.classList.remove('border-pink-500', 'bg-pink-50', 'ring-2', 'ring-pink-300');
+                    el.classList.add('border-slate-200', 'bg-white');
+                }
+            });
+
+            element.classList.remove('border-slate-200', 'bg-white');
+            element.classList.add('border-pink-500', 'bg-pink-50', 'ring-2', 'ring-pink-300');
+            selectedVisual = element;
+
+            checkMatchAttempt();
+        }
+
+        function selectNameCard(element) {
+            playSound('pop');
+            if (element.classList.contains('bg-green-100')) return; // Already solved
+
+            // Unhighlight other names
+            document.querySelectorAll('.name-card').forEach(el => {
+                if (!el.classList.contains('bg-green-100')) {
+                    el.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-300');
+                    el.classList.add('border-slate-200', 'bg-white');
+                }
+            });
+
+            element.classList.remove('border-slate-200', 'bg-white');
+            element.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-300');
+            selectedName = element;
+
+            checkMatchAttempt();
+        }
+
+        function checkMatchAttempt() {
+            if (selectedVisual && selectedName) {
+                const idVisual = selectedVisual.dataset.lineId;
+                const idName = selectedName.dataset.lineId;
+
+                if (idVisual === idName) {
+                    // Success Match
+                    playSound('correct');
+                    
+                    // Style Visual card as matched
+                    selectedVisual.className = "p-3 bg-green-100 border-2 border-green-500 rounded-xl flex items-center justify-center h-20 shadow-inner relative pointer-events-none";
+                    selectedVisual.innerHTML += `
+                        <div class="absolute inset-0 bg-green-500 bg-opacity-10 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check text-green-600 text-3xl"></i>
+                        </div>
+                    `;
+
+                    // Style Name card as matched
+                    selectedName.className = "p-4 bg-green-100 border-2 border-green-500 rounded-xl font-bold text-center h-20 shadow-inner text-md flex items-center justify-center w-full text-green-700 pointer-events-none kids-font";
+                    selectedName.innerHTML += ` <i class="fa-solid fa-check ml-2"></i>`;
+
+                    matchesFound++;
+
+                    if (matchesFound === totalMatchesNeeded) {
+                        playSound('victory');
+                        confetti({
+                            particleCount: 100,
+                            spread: 70,
+                            origin: { y: 0.6 }
+                        });
+                        openCustomDialog("Syabas!", "Anda berjaya memadankan semua garisan dengan betul! Jom teruskan ke Misi Melakar!", "🎉");
+                        
+                        // Enable Next Button
+                        const nextBtn = document.getElementById('nextBtnMatch');
+                        nextBtn.disabled = false;
+                        nextBtn.className = "btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg border-b-4 border-emerald-700 transition duration-200";
+                    }
+                } else {
+                    // Match Failed
+                    playSound('wrong');
+                    
+                    // Visual Red shake indicators
+                    const visualTemp = selectedVisual;
+                    const nameTemp = selectedName;
+                    visualTemp.classList.add('animate-shake', 'border-red-500', 'bg-red-50');
+                    nameTemp.classList.add('animate-shake', 'border-red-500', 'bg-red-50');
+
+                    setTimeout(() => {
+                        visualTemp.classList.remove('animate-shake', 'border-red-500', 'bg-red-50', 'ring-2', 'ring-pink-300');
+                        nameTemp.classList.remove('animate-shake', 'border-red-500', 'bg-red-50', 'ring-2', 'ring-blue-300');
+                        visualTemp.classList.add('border-slate-200', 'bg-white');
+                        nameTemp.classList.add('border-slate-200', 'bg-white');
+                    }, 500);
+                }
+
+                // Reset selections
+                selectedVisual = null;
+                selectedName = null;
+            }
+        }
+
+
+        // ================= MISSION 2: DRAWING & TRACING CHALLENGE =================
+        let activeCanvas, activeCtx, guideCanvas, guideCtx;
+        let isDrawingActive = false;
+        let traceProgress = [];
+        let drawingStep = 0; // Steps 0, 1, 2 for three challenges
+
+        const drawingChallenges = [
+            {
+                emoji: '🐇',
+                title: 'Bantu Sang Arnab Melompat!',
+                desc: 'Lukiskan <span class="font-bold text-indigo-600">Garisan Zigzag</span> tajam secara melintang dari MULA ke TAMAT untuk membantunya melompati pokok berduri.',
+                drawType: 'zigzag',
+                points: [[50, 160], [100, 80], [150, 240], [200, 80], [250, 240], [300, 80], [350, 240], [400, 160]]
+            },
+            {
+                emoji: '⛵',
+                title: 'Belayar di Ombak Laut!',
+                desc: 'Lukiskan <span class="font-bold text-indigo-600">Garisan Beralun</span> yang gemulai dari MULA ke TAMAT di bawah kapal layar untuk mencipta gelombang laut.',
+                drawType: 'wavy',
+                points: [[50, 160], [100, 120], [150, 200], [200, 120], [250, 200], [300, 120], [350, 200], [400, 160]]
+            },
+            {
+                emoji: '🐝',
+                title: 'Terbangan Lebah Manis!',
+                desc: 'Lukiskan <span class="font-bold text-indigo-600">Garisan Putus-putus</span> yang melengkung turun naik dari lebah hingga ke kuntum bunga.',
+                drawType: 'dashed',
+                points: [[50, 120], [120, 200], [200, 100], [280, 220], [350, 140], [400, 160]]
+            }
+        ];
+
+        function goToMission2() {
+            showScreen('screenDraw');
+        }
+
+        function initDrawingChallenge() {
+            activeCanvas = document.getElementById('activeDrawCanvas');
+            activeCtx = activeCanvas.getContext('2d');
+            guideCanvas = document.getElementById('guideCanvas');
+            guideCtx = guideCanvas.getContext('2d');
+
+            resizeCanvasToParent(activeCanvas);
+            resizeCanvasToParent(guideCanvas);
+
+            // Configure drawing state
+            activeCtx.strokeStyle = '#e11d48'; // Bright Rose line
+            activeCtx.lineWidth = 4;
+            activeCtx.lineCap = 'round';
+            activeCtx.lineJoin = 'round';
+
+            // Events
+            activeCanvas.addEventListener('mousedown', startDrawingActive);
+            activeCanvas.addEventListener('mousemove', drawActive);
+            activeCanvas.addEventListener('mouseup', stopDrawingActive);
+            activeCanvas.addEventListener('mouseout', stopDrawingActive);
+
+            activeCanvas.addEventListener('touchstart', startDrawingActive);
+            activeCanvas.addEventListener('touchmove', drawActive);
+            activeCanvas.addEventListener('touchend', stopDrawingActive);
+
+            drawingStep = 0;
+            loadChallenge(drawingStep);
+        }
+
+        function loadChallenge(step) {
+            // Clean up drawing canvases
+            activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+            guideCtx.clearRect(0, 0, guideCanvas.width, guideCanvas.height);
+            traceProgress = [];
+
+            const challenge = drawingChallenges[step];
+            document.getElementById('challengerEmoji').innerText = challenge.emoji;
+            document.getElementById('challengeTitle').innerText = challenge.title;
+            document.getElementById('challengeDesc').innerHTML = challenge.desc;
+            document.getElementById('drawProgressText').innerText = `Cabaran ${step + 1} daripada 3`;
+
+            // Draw visual start and end helpers in the background
+            guideCtx.fillStyle = '#10b981'; // Green start circle
+            guideCtx.beginPath();
+            guideCtx.arc(40, activeCanvas.height/2, 10, 0, Math.PI*2);
+            guideCtx.fill();
+
+            guideCtx.fillStyle = '#ef4444'; // Red end circle
+            guideCtx.beginPath();
+            guideCtx.arc(activeCanvas.width - 40, activeCanvas.height/2, 10, 0, Math.PI*2);
+            guideCtx.fill();
+
+            // Disable Next Button until challenge completes
+            const nextBtn = document.getElementById('nextBtnDraw');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-gray-400 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200";
+        }
+
+        function revealGuideLine() {
+            playSound('pop');
+            guideCtx.strokeStyle = '#cbd5e1';
+            guideCtx.lineWidth = 4;
+            guideCtx.setLineDash(drawingChallenges[drawingStep].drawType === 'dashed' ? [5, 5] : []);
+            
+            guideCtx.beginPath();
+            const challenge = drawingChallenges[drawingStep];
+            
+            // Scaled scaling to match canvas sizes
+            const scalex = activeCanvas.width / 450;
+            const scaley = activeCanvas.height / 320;
+
+            guideCtx.moveTo(challenge.points[0][0] * scalex, challenge.points[0][1] * scaley);
+            for (let i = 1; i < challenge.points.length; i++) {
+                guideCtx.lineTo(challenge.points[i][0] * scalex, challenge.points[i][1] * scaley);
+            }
+            guideCtx.stroke();
+            guideCtx.setLineDash([]); // Reset
+        }
+
+        function clearActiveCanvas() {
+            activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+            traceProgress = [];
+            playSound('pop');
+        }
+
+        function startDrawingActive(e) {
+            isDrawingActive = true;
+            const pos = getPos(activeCanvas, e);
+            
+            // Custom stylization based on the line type challenge
+            const currentChallenge = drawingChallenges[drawingStep];
+            if (currentChallenge.drawType === 'dashed') {
+                activeCtx.setLineDash([8, 8]);
+            } else {
+                activeCtx.setLineDash([]);
+            }
+
+            activeCtx.beginPath();
+            activeCtx.moveTo(pos.x, pos.y);
+            traceProgress.push(pos);
+            e.preventDefault();
+        }
+
+        function drawActive(e) {
+            if (!isDrawingActive) return;
+            const pos = getPos(activeCanvas, e);
+            activeCtx.lineTo(pos.x, pos.y);
+            activeCtx.stroke();
+            traceProgress.push(pos);
+            e.preventDefault();
+        }
+
+        function stopDrawingActive() {
+            isDrawingActive = false;
+        }
+
+        function checkTracingPerformance() {
+            if (traceProgress.length < 5) {
+                playSound('wrong');
+                openCustomDialog("Gagal Melakar", "Sila lakar garisan penuh dari bulatan MULA (hijau) ke bulatan TAMAT (merah) terlebih dahulu!", "❌");
+                return;
+            }
+
+            // Simple check heuristic: Ensure starting point was near left and ending was near right
+            const startNode = traceProgress[0];
+            const endNode = traceProgress[traceProgress.length - 1];
+
+            const nearStart = startNode.x < 100;
+            const nearEnd = endNode.x > (activeCanvas.width - 100);
+
+            if (nearStart && nearEnd) {
+                playSound('victory');
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (drawingStep < drawingChallenges.length - 1) {
+                    openCustomDialog("Lukisan Hebat!", "Wah, lakaran anda sangat kreatif dan cantik! Klik 'Okey' untuk cabaran melakar seterusnya.", "🎯");
+                    drawingStep++;
+                    loadChallenge(drawingStep);
+                } else {
+                    openCustomDialog("Selesai Melakar!", "Tahniah! Semua cabaran lakaran berjaya diselesaikan. Jom masuk ke Misi Kuiz!", "🏆");
+                    // Unlock match screen proceed
+                    const nextBtn = document.getElementById('nextBtnDraw');
+                    nextBtn.disabled = false;
+                    nextBtn.className = "btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3 shadow-lg border-b-4 border-emerald-700 transition duration-200";
+                }
+            } else {
+                playSound('wrong');
+                openCustomDialog("Lakaran Terputus?", "Ingat kawan, mulakan lakaran dekat bulatan MULA (hijau) di kiri dan teruskan sehingga sampai bulatan TAMAT (merah) di kanan ya!", "💡");
+            }
+        }
+
+
+        // ================= MISSION 3: QUIZ TIME =================
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let selectedOptionText = '';
+
+        const quizQuestions = [
+            {
+                q: "Garisan yang terhasil pada haiwan harimau belang ialah garisan...",
+                visual: "🐅",
+                options: ["Garisan Pancaran", "Garisan Tebal & Halus", "Garisan Bulat", "Garisan Putus-putus"],
+                correct: "Garisan Tebal & Halus"
+            },
+            {
+                q: "Ubat nyamuk jenis bulatan mempamerkan rupa bentuk garisan jenis apa?",
+                visual: "🌀",
+                options: ["Garisan Melingkar", "Garisan Zigzag", "Garisan Menyilang", "Garisan Halus"],
+                correct: "Garisan Melingkar"
+            },
+            {
+                q: "Garisan yang terdapat pada permukaan payung yang sedang terbuka kembang ialah...",
+                visual: "☔",
+                options: ["Garisan Putus-putus", "Garisan Zigzag", "Garisan Pancaran", "Garisan Melingkar"],
+                correct: "Garisan Pancaran"
+            },
+            {
+                q: "Apakah garisan yang paling sesuai digunakan untuk melukis duri pokok kaktus yang tajam?",
+                visual: "🌵",
+                options: ["Garisan Beralun", "Garisan Zigzag / Halus", "Garisan Spiral", "Garisan Putus-putus"],
+                correct: "Garisan Zigzag / Halus"
+            },
+            {
+                q: "Lantai anyaman tikar mengkuang mempamerkan teknik garisan...",
+                visual: "🧺",
+                options: ["Garisan Menyilang", "Garisan Beralun", "Garisan Putus-putus", "Garisan Melingkar"],
+                correct: "Garisan Menyilang"
+            }
+        ];
+
+        function goToMission3() {
+            showScreen('screenQuiz');
+            currentQuizIndex = 0;
+            quizScore = 0;
+            loadQuizQuestion(currentQuizIndex);
+        }
+
+        function loadQuizQuestion(index) {
+            document.getElementById('nextBtnQuiz').disabled = true;
+            document.getElementById('nextBtnQuiz').className = "bg-gray-400 text-white px-8 py-3 rounded-xl font-bold text-base flex items-center gap-3 shadow-lg cursor-not-allowed transition duration-200";
+
+            const feedback = document.getElementById('quizFeedbackBox');
+            feedback.className = "hidden";
+            
+            const questionData = quizQuestions[index];
+            document.getElementById('quizNumberText').innerText = `SOALAN ${index + 1} DARIPADA ${quizQuestions.length}`;
+            document.getElementById('quizQuestion').innerText = questionData.q;
+            document.getElementById('quizVisual').innerHTML = `<div class="text-7xl p-4 bg-white rounded-full shadow-inner border border-slate-100 animate-pulse">${questionData.visual}</div>`;
+            document.getElementById('quizScoreText').innerText = quizScore;
+
+            // Render Options
+            const optGrid = document.getElementById('quizOptions');
+            optGrid.innerHTML = '';
+            questionData.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = "opt-btn bg-white border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700 p-4 rounded-xl font-bold text-base transition duration-150 text-left flex items-center gap-3 shadow-sm";
+                btn.onclick = () => checkQuizAnswer(btn, opt, questionData.correct);
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-sm">💡</div>
+                    <span>${opt}</span>
+                `;
+                optGrid.appendChild(btn);
+            });
+
+            // Update Progress Bar
+            const percent = ((index + 1) / quizQuestions.length) * 100;
+            document.getElementById('quizProgressBar').style.width = `${percent}%`;
+        }
+
+        function checkQuizAnswer(btnElement, selectedOpt, correctOpt) {
+            // Disable further selection on this question
+            document.querySelectorAll('.opt-btn').forEach(btn => btn.disabled = true);
+            
+            const feedback = document.getElementById('quizFeedbackBox');
+            feedback.classList.remove('hidden');
+
+            if (selectedOpt === correctOpt) {
+                playSound('correct');
+                btnElement.className = "opt-btn bg-green-100 border-2 border-green-500 text-green-800 p-4 rounded-xl font-bold text-base flex items-center gap-3 shadow-sm pointer-events-none";
+                feedback.className = "bg-green-100 border border-green-200 text-green-800 rounded-xl p-4 text-center font-bold text-base transition-all duration-300 mb-6";
+                feedback.innerHTML = `🎉 Syabas! Jawapan anda BETUL! (+20 Markah)`;
+                quizScore += 20;
+            } else {
+                playSound('wrong');
+                btnElement.className = "opt-btn bg-red-100 border-2 border-red-500 text-red-800 p-4 rounded-xl font-bold text-base flex items-center gap-3 shadow-sm pointer-events-none";
+                feedback.className = "bg-red-100 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold text-base transition-all duration-300 mb-6";
+                feedback.innerHTML = `😢 Alahai, kurang tepat! Jawapan betul ialah: <strong class="underline">${correctOpt}</strong>`;
+            }
+
+            document.getElementById('quizScoreText').innerText = quizScore;
+
+            // Unlock next question btn
+            const nextBtn = document.getElementById('nextBtnQuiz');
+            nextBtn.disabled = false;
+            nextBtn.className = "btn-bounce bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-base flex items-center gap-3 shadow-lg transition duration-200";
+            
+            if (currentQuizIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = `Lihat Sijil Hebat! <i class="fa-solid fa-trophy"></i>`;
+            } else {
+                nextBtn.innerHTML = `Soalan Seterusnya <i class="fa-solid fa-chevron-right"></i>`;
+            }
+        }
+
+        function handleQuizNext() {
+            playSound('pop');
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion(currentQuizIndex);
+            } else {
+                // Game Over - Show Certificate
+                showCertificate();
+            }
+        }
+
+
+        // ================= FINAL SCREEN: CERTIFICATE =================
+        function showCertificate() {
+            showScreen('screenCert');
+            // Populate Date
+            const d = new Date();
+            const months = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+            document.getElementById('certDate').innerText = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.5 }
+            });
+        }
+
+        function updateCertName() {
+            const val = document.getElementById('studentNameInput').value;
+            // Mirroring just in case
+        }
+
+        function lockAndPrint() {
+            const nameInput = document.getElementById('studentNameInput');
+            const nameDisplay = document.getElementById('studentNameDisplay');
+            const lockBtn = document.getElementById('lockBtn');
+
+            if (!nameInput.value.trim()) {
+                playSound('wrong');
+                openCustomDialog("Ralat", "Sila masukkan nama anda terlebih dahulu untuk disematkan di dalam sijil!", "✍️");
+                return;
+            }
+
+            playSound('victory');
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+
+            // Hide Input, show stylized display name
+            nameDisplay.innerText = nameInput.value.toUpperCase();
+            nameInput.classList.add('hidden');
+            nameDisplay.classList.remove('hidden');
+
+            lockBtn.innerHTML = `<i class="fa-solid fa-print"></i> Sijil Sedia Dicetak!`;
+            lockBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition transform hover:scale-105";
+            lockBtn.onclick = () => window.print();
+
+            openCustomDialog("Sijil Berjaya Disahkan!", "Syabas, Sijil anda sedia dicetak! Gunakan ciri cetakan penyemak imbas anda untuk menyimpan sijil ini sebagai fail PDF atau cetak secara fizikal.", "🌟");
+        }
+
+
+        // ================= APPLICATION STATE RESET =================
+        function resetApp() {
+            playSound('pop');
+            // Clear sandbox drawing
+            clearSandbox();
+            
+            // Re-render UI inputs
+            const nameInput = document.getElementById('studentNameInput');
+            const nameDisplay = document.getElementById('studentNameDisplay');
+            const lockBtn = document.getElementById('lockBtn');
+
+            nameInput.value = '';
+            nameInput.classList.remove('hidden');
+            nameDisplay.classList.add('hidden');
+            nameDisplay.innerText = '';
+            
+            lockBtn.innerHTML = `<i class="fa-solid fa-check-double"></i> Sahkan Sijil Saya`;
+            lockBtn.className = "bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition transform hover:scale-105";
+            lockBtn.onclick = lockAndPrint;
+
+            showScreen('screenMenu');
+        }
+
+        // Window Initializer
+        window.onload = function() {
+            generateLearningCards();
+            showScreen('screenMenu');
+        };
+    </script>
+</body>
+</html>
